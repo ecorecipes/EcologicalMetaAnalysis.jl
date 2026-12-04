@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: >-
+  If you use EcologicalMetaAnalysis.jl in research or software, please cite it
+  using the metadata below.
+title: "EcologicalMetaAnalysis.jl: ecological meta-analysis, multilevel phylogenetic synthesis, publication-bias diagnostics, and decision-analytic uncertainty propagation"
+type: software
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/ecorecipes/EcologicalMetaAnalysis.jl"
+url: "https://ecorecipes.github.io/EcologicalMetaAnalysis.jl/"
+authors:
+  - family-names: Frost
+    given-names: Simon
+    email: sdwfrost@gmail.com
+abstract: >-
+  A pure-MIT, Catlab-free Julia 1.13 package for ecological meta-analysis,
+  providing effect-size calculators (lnRR, Lajeunesse small-sample lnRR,
+  Hedges' g, Cohen's d, Fisher's z, log odds/risk ratios, logit proportions),
+  fixed- and random-effects pooling (FE, DL, REML, ML, PM, SJ, HE) with
+  Knapp-Hartung/HKSJ adjustment, Viechtbauer Q-profile heterogeneity intervals,
+  Higgins-Thompson-Spiegelhalter site-level prediction intervals, leave-one-out
+  and influence diagnostics, meta-regression, multilevel and phylogenetic REML
+  with Nakagawa-Santos partitioned I2, Pustejovsky-Tipton CR2 cluster-robust
+  variance with Satterthwaite degrees of freedom, cross-taxon proxy transfer
+  bias models, publication bias and Vevea-Hedges step selection models,
+  replication shrinkage diagnostics, ModelProvenance.jl bridges, and optional
+  weak-dependency extensions for DecisionAnalysis.jl, ExpertElicitation.jl,
+  and ResilienceCore.jl.
+keywords:
+  - meta-analysis
+  - ecological synthesis
+  - phylogenetic meta-analysis
+  - prediction intervals
+  - cluster-robust variance
+  - publication bias
+  - value of information
+  - Julia
