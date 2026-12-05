@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Multilevel Phylogenetic Meta-Analysis, CR2 Robust Variance, and Cross-Taxon Transfer Bias · EcologicalMetaAnalysis.jl</title><meta name="title" content="Multilevel Phylogenetic Meta-Analysis, CR2 Robust Variance, and Cross-Taxon Transfer Bias · EcologicalMetaAnalysis.jl"/><meta property="og:title" content="Multilevel Phylogenetic Meta-Analysis, CR2 Robust Variance, and Cross-Taxon Transfer Bias · EcologicalMetaAnalysis.jl"/><meta property="twitter:title" content="Multilevel Phylogenetic Meta-Analysis, CR2 Robust Variance, and Cross-Taxon Transfer Bias · EcologicalMetaAnalysis.jl"/><meta name="description" content="Documentation for EcologicalMetaAnalysis.jl."/><meta property="og:description" content="Documentation for EcologicalMetaAnalysis.jl."/><meta property="twitter:description" content="Documentation for EcologicalMetaAnalysis.jl."/><meta property="og:url" content="https://ecorecipes.github.io/EcologicalMetaAnalysis.jl/tutorials/02_multilevel_phylogenetic_and_transfer_bias/"/><meta property="twitter:url" content="https://ecorecipes.github.io/EcologicalMetaAnalysis.jl/tutorials/02_multilevel_phylogenetic_and_transfer_bias/"/><link rel="canonical" href="https://ecorecipes.github.io/EcologicalMetaAnalysis.jl/tutorials/02_multilevel_phylogenetic_and_transfer_bias/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">EcologicalMetaAnalysis.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><a class="tocitem" href="../../guide/">User Guide</a></li><li><span class="tocitem">Tutorials</span><ul><li><a class="tocitem" href="../01_ecological_meta_analysis_and_prediction_intervals/">Ecological Meta-Analysis, Heterogeneity Estimators, and Site-Level Prediction Intervals</a></li><li class="is-active"><a class="tocitem" href>Multilevel Phylogenetic Meta-Analysis, CR2 Robust Variance, and Cross-Taxon Transfer Bias</a><ul class="internal"><li><a class="tocitem" href="#Motivation:-Non-Independence,-Phylogeny,-and-Proxy-Taxon-Transfers"><span>Motivation: Non-Independence, Phylogeny, and Proxy-Taxon Transfers</span></a></li><li><a class="tocitem" href="#Multilevel-and-Phylogenetic-Synthesis-with-Moderators"><span>Multilevel &amp; Phylogenetic Synthesis with Moderators</span></a></li><li><a class="tocitem" href="#Second-Order-Monte-Carlo-Decoupling-(V-vs-U)-and-Proxy-Taxon-Credal-Transfer"><span>Second-Order Monte Carlo Decoupling (<code>V</code> vs <code>U</code>) and Proxy-Taxon Credal Transfer</span></a></li><li><a class="tocitem" href="#References"><span>References</span></a></li></ul></li><li><a class="tocitem" href="../03_publication_bias_replication_and_voi/">Publication Bias, Replication Shrinkage, and Site-Calibration Value of Information</a></li></ul></li><li><a class="tocitem" href="../../api/">API Reference</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Tutorials</a></li><li class="is-active"><a href>Multilevel Phylogenetic Meta-Analysis, CR2 Robust Variance, and Cross-Taxon Transfer Bias</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Multilevel Phylogenetic Meta-Analysis, CR2 Robust Variance, and Cross-Taxon Transfer Bias</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalMetaAnalysis.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalMetaAnalysis.jl/blob/main/docs/src/tutorials/02_multilevel_phylogenetic_and_transfer_bias.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Multilevel-Phylogenetic-Meta-Analysis,-CR2-Robust-Variance,-and-Cross-Taxon-Transfer-Bias"><a class="docs-heading-anchor" href="#Multilevel-Phylogenetic-Meta-Analysis,-CR2-Robust-Variance,-and-Cross-Taxon-Transfer-Bias">Multilevel Phylogenetic Meta-Analysis, CR2 Robust Variance, and Cross-Taxon Transfer Bias</a><a id="Multilevel-Phylogenetic-Meta-Analysis,-CR2-Robust-Variance,-and-Cross-Taxon-Transfer-Bias-1"></a><a class="docs-heading-anchor-permalink" href="#Multilevel-Phylogenetic-Meta-Analysis,-CR2-Robust-Variance,-and-Cross-Taxon-Transfer-Bias" title="Permalink"></a></h1><p>Simon Frost</p><ul><li><a href="#motivation-non-independence-phylogeny-and-proxy-taxon-transfers">Motivation: Non-Independence, Phylogeny, and Proxy-Taxon Transfers</a></li><li><a href="#multilevel--phylogenetic-synthesis-with-moderators">Multilevel &amp; Phylogenetic Synthesis with Moderators</a></li><li><a href="#second-order-monte-carlo-decoupling-v-vs-u-and-proxy-taxon-credal-transfer">Second-Order Monte Carlo Decoupling (<code>V</code> vs <code>U</code>) and Proxy-Taxon Credal Transfer</a></li></ul><h2 id="Motivation:-Non-Independence,-Phylogeny,-and-Proxy-Taxon-Transfers"><a class="docs-heading-anchor" href="#Motivation:-Non-Independence,-Phylogeny,-and-Proxy-Taxon-Transfers">Motivation: Non-Independence, Phylogeny, and Proxy-Taxon Transfers</a><a id="Motivation:-Non-Independence,-Phylogeny,-and-Proxy-Taxon-Transfers-1"></a><a class="docs-heading-anchor-permalink" href="#Motivation:-Non-Independence,-Phylogeny,-and-Proxy-Taxon-Transfers" title="Permalink"></a></h2><p>Ecological syntheses rarely consist of mutually independent single-species trials. Multiple effect sizes are commonly nested within the same field experiment or catchment, and species share evolutionary history that induces phylogenetic covariance across closely related taxa (Nakagawa and Santos 2012). Ignoring clustered and phylogenetic dependence inflates apparent precision and misallocates heterogeneity across biological scales.</p><p>Furthermore, conservation models frequently must parameterize an unstudied threatened taxon by <strong>transferring</strong> a meta-analytic synthesis from congeneric or functionally similar proxy species. Treating a proxy-taxon meta-analysis as if it were an unbiased focal measurement hides directional scaling bias and understates decision ambiguity.</p><p>This tutorial demonstrates how <code>EcologicalMetaAnalysis.jl</code> handles both challenges end-to-end:</p><ol><li>Testing environmental moderation via <code>fit_meta_regression</code> (omnibus  <span>$Q_M$</span>, residual <span>$Q_E$</span>, pseudo-<span>$R^2$</span>, and HKSJ).</li><li>Fitting a three-level phylogenetic REML model via  <code>fit_multilevel_meta</code> with study clusters, within-study residual  heterogeneity, and a phylogenetic correlation matrix <span>$A$</span>,  partitioning variance with Nakagawa &amp; Santos’s (2012) <span>$I^2$</span>  decomposition (<code>I2_total</code>, <code>I2_between</code>, <code>I2_within</code>, <code>I2_phylo</code>,  and <code>H2_phylo</code>).</li><li>Guarding fixed-effect inference against residual misspecification  via Pustejovsky &amp; Tipton’s (2018) CR2 bias-reduced linearization and  Satterthwaite degrees of freedom (<code>robust_variance_cr2</code>)  (Pustejovsky and Tipton 2018).</li><li>Decoupling between-site variability (<span>$V$</span>) from parameter estimation  uncertainty (<span>$U$</span>) using second-order Monte Carlo (<code>to_mc_node</code> via  <code>ExpertElicitation.jl</code>) (Pouillot and Delignette-Muller 2010).</li><li>Encoding directional cross-taxon transfer bias with  <code>apply_proxy_transfer</code> (<code>ProxyTransferModel</code>) and propagating it  into <code>DecisionAnalysis.CredalSet</code> (<code>transfer_credal_set</code>) and  <code>ModelProvenance.LiteratureParameter</code> (<code>:proxy_taxon</code>).</li></ol><h2 id="Multilevel-and-Phylogenetic-Synthesis-with-Moderators"><a class="docs-heading-anchor" href="#Multilevel-and-Phylogenetic-Synthesis-with-Moderators">Multilevel &amp; Phylogenetic Synthesis with Moderators</a><a id="Multilevel-and-Phylogenetic-Synthesis-with-Moderators-1"></a><a class="docs-heading-anchor-permalink" href="#Multilevel-and-Phylogenetic-Synthesis-with-Moderators" title="Permalink"></a></h2><p>Consider a synthesis of <span>$k = 24$</span> log-response-ratio estimates measuring juvenile thermal-acclimation gain across <span>$8$</span> field studies and <span>$6$</span> salmonid species sharing a known ultrametric phylogenetic correlation matrix <span>$A$</span>, spanning a standardized summer stream-temperature gradient (<code>temp_z</code>).</p><pre><code class="language-julia hljs">include(&quot;../_common.jl&quot;)
+using DecisionAnalysis
+using EcologicalMetaAnalysis
+using ExpertElicitation
+using ModelProvenance
+using Plots
+using Random
+using Statistics
+
+# Ultrametric phylogenetic correlation matrix across 6 related salmonid species
+species_names = [&quot;S_trutta&quot;, &quot;S_salar&quot;, &quot;S_alpinus&quot;, &quot;S_fontinalis&quot;, &quot;O_mykiss&quot;, &quot;O_kisutch&quot;]
+A_phylo = [
+    1.00 0.78 0.48 0.48 0.25 0.25
+    0.78 1.00 0.48 0.48 0.25 0.25
+    0.48 0.48 1.00 0.72 0.25 0.25
+    0.48 0.48 0.72 1.00 0.25 0.25
+    0.25 0.25 0.25 0.25 1.00 0.80
+    0.25 0.25 0.25 0.25 0.80 1.00
+]
+
+study_clusters = repeat([&quot;St1&quot;, &quot;St2&quot;, &quot;St3&quot;, &quot;St4&quot;, &quot;St5&quot;, &quot;St6&quot;, &quot;St7&quot;, &quot;St8&quot;]; inner = 3)
+obs_species = [
+    &quot;S_trutta&quot;, &quot;S_trutta&quot;, &quot;S_salar&quot;,
+    &quot;S_salar&quot;, &quot;S_salar&quot;, &quot;S_trutta&quot;,
+    &quot;S_alpinus&quot;, &quot;S_alpinus&quot;, &quot;S_fontinalis&quot;,
+    &quot;S_fontinalis&quot;, &quot;S_alpinus&quot;, &quot;S_fontinalis&quot;,
+    &quot;O_mykiss&quot;, &quot;O_mykiss&quot;, &quot;O_kisutch&quot;,
+    &quot;O_kisutch&quot;, &quot;O_mykiss&quot;, &quot;O_kisutch&quot;,
+    &quot;S_trutta&quot;, &quot;S_alpinus&quot;, &quot;O_mykiss&quot;,
+    &quot;S_salar&quot;, &quot;S_fontinalis&quot;, &quot;O_kisutch&quot;,
+]
+temp_z = [
+    -1.2, -0.4, 0.3,  -0.8, 0.1, 0.9,  -1.5, -0.6, 0.2,  -1.0, -0.2, 0.7,
+    -0.5, 0.4, 1.3,   -0.2, 0.8, 1.5,  -0.9, 0.0, 1.0,   -0.6, 0.5, 1.4,
+]
+vi = [
+    0.012, 0.015, 0.018, 0.011, 0.014, 0.016, 0.019, 0.013, 0.015, 0.017, 0.012, 0.014,
+    0.010, 0.013, 0.016, 0.012, 0.015, 0.018, 0.014, 0.011, 0.013, 0.016, 0.012, 0.015,
+]
+# Deterministic realistic ecological outcomes combining phylogenetic clade signal, study effect, and temperature slope
+yi = [
+    0.34, 0.41, 0.46,  0.30, 0.38, 0.44,  0.04, 0.13, 0.21,  0.09, 0.16, 0.27,
+    0.49, 0.57, 0.68,  0.54, 0.62, 0.71,  0.29, 0.18, 0.60,  0.36, 0.22, 0.66,
+]
+
+# 1. Meta-regression ignoring clustering &amp; phylogeny (baseline)
+mr = fit_meta_regression(yi, vi, temp_z; method = :REML, hksj = true, moderator_names = [&quot;temp_z&quot;])
+
+# 2. Three-level phylogenetic REML meta-analysis (intercept-only and with temperature moderator)
+mv_null = fit_multilevel_meta(
+    yi, vi, study_clusters;
+    phylo_corr = A_phylo, species = obs_species, species_labels = species_names, method = :REML
+)
+mv_mod = fit_multilevel_meta(
+    yi, vi, study_clusters;
+    phylo_corr = A_phylo, species = obs_species, species_labels = species_names,
+    X = temp_z, moderator_names = [&quot;temp_z&quot;], method = :REML
+)
+
+# 3. Pustejovsky &amp; Tipton (2018) CR2 cluster-robust variance + Satterthwaite df
+cr_null = robust_variance_cr2(mv_null)
+cr_mod = robust_variance_cr2(mv_mod)
+
+md_table(
+    [&quot;Model / Estimator&quot;, &quot;Intercept μ̂&quot;, &quot;SE(μ̂)&quot;, &quot;Slope β₁&quot;, &quot;SE(β₁)&quot;, &quot;df_Satt(β₁)&quot;, &quot;p(β₁)&quot;],
+    [
+        (&quot;Univariate MR (HKSJ)&quot;, mr.beta[1], mr.se[1], mr.beta[2], mr.se[2], mr.df, mr.pval[2]),
+        (&quot;Phylogenetic rma.mv (model SE)&quot;, mv_mod.beta[1], mv_mod.se_beta[1], mv_mod.beta[2], mv_mod.se_beta[2], Inf, mv_mod.pval[2]),
+        (&quot;Phylogenetic rma.mv (CR2)&quot;, cr_mod.beta[1], cr_mod.se[1], cr_mod.beta[2], cr_mod.se[2], cr_mod.df[2], cr_mod.pval[2]),
+    ];
+    digits = 4
+)</code></pre><table><tr><th style="text-align: left">Model / Estimator</th><th style="text-align: right">Intercept μ̂</th><th style="text-align: right">SE(μ̂)</th><th style="text-align: right">Slope β₁</th><th style="text-align: right">SE(β₁)</th><th style="text-align: right">df_Satt(β₁)</th><th style="text-align: right">p(β₁)</th></tr><tr><td style="text-align: left">Univariate MR (HKSJ)</td><td style="text-align: right">0.374</td><td style="text-align: right">0.0298</td><td style="text-align: right">0.1577</td><td style="text-align: right">0.0367</td><td style="text-align: right">22.0</td><td style="text-align: right">0.0003</td></tr><tr><td style="text-align: left">Phylogenetic rma.mv (model SE)</td><td style="text-align: right">0.3883</td><td style="text-align: right">0.1176</td><td style="text-align: right">0.0929</td><td style="text-align: right">0.0363</td><td style="text-align: right">Inf</td><td style="text-align: right">0.0104</td></tr><tr><td style="text-align: left">Phylogenetic rma.mv (CR2)</td><td style="text-align: right">0.3883</td><td style="text-align: right">0.2669</td><td style="text-align: right">0.0929</td><td style="text-align: right">0.0142</td><td style="text-align: right">6.8325</td><td style="text-align: right">0.0004</td></tr></table><p>Notice how <code>fit_multilevel_meta</code> partitions total variance across study clusters, within-study observations, phylogenetic ancestry, and typical sampling noise (Nakagawa and Santos 2012), while <code>robust_variance_cr2</code> computes small-sample Satterthwaite degrees of freedom (<code>df_Satt</code> reported in the table above) across the 8 study clusters rather than relying on asymptotic <span>$z$</span>-tests.</p><pre><code class="language-julia hljs">md_table(
+    [&quot;Component&quot;, &quot;Null Phylogenetic Model&quot;, &quot;Moderated Phylogenetic Model&quot;],
+    [
+        (&quot;σ²_between (study)&quot;, mv_null.sigma2_between, mv_mod.sigma2_between),
+        (&quot;σ²_within (observation)&quot;, mv_null.sigma2_within, mv_mod.sigma2_within),
+        (&quot;σ²_phylo (phylogeny)&quot;, mv_null.sigma2_phylo, mv_mod.sigma2_phylo),
+        (&quot;Typical sampling v_m&quot;, mv_null.typical_v, mv_mod.typical_v),
+        (&quot;I²_total (%)&quot;, 100.0 * mv_null.I2_total, 100.0 * mv_mod.I2_total),
+        (&quot;I²_between (%)&quot;, 100.0 * mv_null.I2_between, 100.0 * mv_mod.I2_between),
+        (&quot;I²_within (%)&quot;, 100.0 * mv_null.I2_within, 100.0 * mv_mod.I2_within),
+        (&quot;I²_phylo (%)&quot;, 100.0 * mv_null.I2_phylo, 100.0 * mv_mod.I2_phylo),
+        (&quot;Phylogenetic heritability H²&quot;, mv_null.H2_phylo, mv_mod.H2_phylo),
+    ];
+    digits = 4
+)</code></pre><table><tr><th style="text-align: left">Component</th><th style="text-align: right">Null Phylogenetic Model</th><th style="text-align: right">Moderated Phylogenetic Model</th></tr><tr><td style="text-align: left">σ²_between (study)</td><td style="text-align: right">0.0</td><td style="text-align: right">0.0</td></tr><tr><td style="text-align: left">σ²_within (observation)</td><td style="text-align: right">0.0</td><td style="text-align: right">0.0</td></tr><tr><td style="text-align: left">σ²_phylo (phylogeny)</td><td style="text-align: right">0.0356</td><td style="text-align: right">0.0261</td></tr><tr><td style="text-align: left">Typical sampling v_m</td><td style="text-align: right">0.0138</td><td style="text-align: right">0.0138</td></tr><tr><td style="text-align: left">I²_total (%)</td><td style="text-align: right">72.0045</td><td style="text-align: right">65.3363</td></tr><tr><td style="text-align: left">I²_between (%)</td><td style="text-align: right">0.0</td><td style="text-align: right">0.0</td></tr><tr><td style="text-align: left">I²_within (%)</td><td style="text-align: right">0.0</td><td style="text-align: right">0.0</td></tr><tr><td style="text-align: left">I²_phylo (%)</td><td style="text-align: right">72.0045</td><td style="text-align: right">65.3363</td></tr><tr><td style="text-align: left">Phylogenetic heritability H²</td><td style="text-align: right">1.0</td><td style="text-align: right">1.0</td></tr></table><pre><code class="language-julia hljs">labels_part = [&quot;Between\nstudy&quot;, &quot;Within\nstudy&quot;, &quot;Phylo-\ngenetic&quot;, &quot;Sampling\nerror&quot;]
+null_shares = 100.0 .* [
+    mv_null.I2_between, mv_null.I2_within, mv_null.I2_phylo, 1.0 - mv_null.I2_total,
+]
+mod_shares = 100.0 .* [
+    mv_mod.I2_between, mv_mod.I2_within, mv_mod.I2_phylo, 1.0 - mv_mod.I2_total,
+]
+
+p_part = Plots.bar(
+    [1, 2, 3, 4] .- 0.18, null_shares;
+    bar_width = 0.34, color = :steelblue, label = &quot;Intercept-only&quot;,
+    xticks = (1:4, labels_part),
+    ylabel = &quot;Share of total variance (%)&quot;,
+    title = &quot;(a) Nakagawa &amp; Santos (2012) Partitioned I²&quot;,
+    ylims = (0, 100), legend = :topleft
+)
+Plots.bar!(p_part, [1, 2, 3, 4] .+ 0.18, mod_shares; bar_width = 0.34, color = :darkorange, label = &quot;+ Temperature moderator&quot;)
+
+# Panel (b): Interval comparison for grand mean (model-based vs CR2 vs site-level PI)
+pi_mv = prediction_interval(mv_null; method = :hts)
+ci_labels = [&quot;Model 95% CI&quot;, &quot;CR2 Satterthwaite CI&quot;, &quot;Site-Level 95% PI&quot;]
+lo_vec = [mv_null.ci_lower[1], cr_null.ci_lower[1], pi_mv.lower]
+hi_vec = [mv_null.ci_upper[1], cr_null.ci_upper[1], pi_mv.upper]
+est_vec = [mv_null.mu, cr_null.beta[1], pi_mv.estimate]
+
+p_ci = Plots.plot(;
+    yticks = (1:3, ci_labels),
+    xlabel = &quot;Pooled effect (lnRR)&quot;,
+    title = &quot;(b) Model CI vs CR2 CI vs Site-Level PI&quot;,
+    ylims = (0.4, 3.6),
+    xlims = (minimum(lo_vec) - 0.12, maximum(hi_vec) + 0.12),
+    legend = false
+)
+Plots.vline!(p_ci, [0.0]; color = :gray45, linestyle = :dash, linewidth = 1.2)
+cols_ci = [:steelblue, :teal, :firebrick]
+for i in 1:3
+    Plots.plot!(p_ci, [lo_vec[i], hi_vec[i]], [i, i]; color = cols_ci[i], linewidth = 4.0)
+    Plots.scatter!(p_ci, [est_vec[i]], [i]; color = cols_ci[i], markersize = 6)
+end
+
+png_figure(Plots.plot(p_part, p_ci; layout = (1, 2), size = (840, 380)))</code></pre><p><img src="../02_multilevel_phylogenetic_and_transfer_bias_files/figure-commonmark/cell-4-output-1.png" alt/></p><h2 id="Second-Order-Monte-Carlo-Decoupling-(V-vs-U)-and-Proxy-Taxon-Credal-Transfer"><a class="docs-heading-anchor" href="#Second-Order-Monte-Carlo-Decoupling-(V-vs-U)-and-Proxy-Taxon-Credal-Transfer">Second-Order Monte Carlo Decoupling (<code>V</code> vs <code>U</code>) and Proxy-Taxon Credal Transfer</a><a id="Second-Order-Monte-Carlo-Decoupling-(V-vs-U)-and-Proxy-Taxon-Credal-Transfer-1"></a><a class="docs-heading-anchor-permalink" href="#Second-Order-Monte-Carlo-Decoupling-(V-vs-U)-and-Proxy-Taxon-Credal-Transfer" title="Permalink"></a></h2><p>Suppose a conservation planner must parameterize thermal-acclimation gain for an unstudied coldwater glacial-relict congener (<em>Salvelinus</em> sp., target taxon) using the six-species salmonid synthesis above.</p><ol><li>Using <code>to_mc_node</code> (<code>ExpertElicitation.jl</code>), we separate irreducible  between-site/lineage variability  <span>$V \sim \mathcal{N}(0, \hat{\tau}_{\text{total}}^2)$</span> (dimension 1)  from reducible epistemic grand-mean uncertainty  <span>$U \sim \mathcal{N}(\hat{\mu}, \mathrm{SE}^2)$</span> (dimension 2)  (Pouillot and Delignette-Muller 2010).</li><li>Because coldwater relicts often exhibit lower thermal plasticity  than temperate congeners, we apply an asymmetric transfer shift  <code>shift ∈ [-0.22, +0.05]</code> and predictive variance inflation <code>1.35×</code>  via <code>apply_proxy_transfer</code>.</li><li>We project the resulting <code>ProxyTransferModel</code> into a  <code>DecisionAnalysis.CredalSet</code> (<code>transfer_credal_set</code>) across four  ecological response regimes (<code>:harm</code>, <code>:marginal</code>, <code>:moderate</code>,  <code>:strong</code>) and evaluate a Γ-maximin conservation decision  (<code>DecisionAnalysis.decide(..., GammaMaximin())</code>) alongside an  auditable <code>:proxy_taxon</code> <code>ModelProvenance.LiteratureParameter</code>.</li></ol><pre><code class="language-julia hljs"># 1. Second-order Monte Carlo V/U decoupling
+node_vu = to_mc_node(mv_null; nsv = 300, nsu = 250, rng = Xoshiro(2026))
+env_vu = mc_ecdf_envelope(node_vu; probs = collect(range(0.02, 0.98; length = 60)))
+summ_vu = mc_summary(node_vu)
+
+# 2. Cross-taxon proxy transfer bias model
+ptm = apply_proxy_transfer(
+    mv_null, -0.22, 0.05;
+    variance_inflation = 1.35,
+    source_taxon = &quot;Six-species salmonid synthesis&quot;,
+    target_taxon = &quot;Salvelinus relict population&quot;,
+    notes = &quot;Downward thermal plasticity expected in stenothermal glacial relict.&quot;
+)
+
+# 3. Credal set &amp; Γ-maximin vs optimistic single-prior decision
+state_names = [:harm, :marginal, :moderate, :strong]
+credal = transfer_credal_set(ptm, [0.0, 0.20, 0.45]; state_labels = state_names, n_grid = 5)
+
+# Three candidate conservation actions: status quo, passive shading, assisted thermal translocation
+payoffs = PayoffTable(
+    [:status_quo, :riparian_shading, :assisted_translocation],
+    state_names,
+    [
+        40.0  42.0  45.0  48.0;   # status_quo: low variance, modest baseline
+        46.0  58.0  66.0  72.0;   # riparian_shading: robust across marginal/moderate regimes
+        18.0  45.0  78.0  96.0;   # assisted_translocation: high upside, severe downside under :harm
+    ]
+)
+
+prob_credal = DecisionProblem(payoffs, credal)
+res_gmax = decide(prob_credal, GammaMaximin())
+gmax_act = first_choice(res_gmax)
+gmax_score = res_gmax.scores[findfirst(==(gmax_act), res_gmax.actions)]
+
+# Single-prior EVPI range across all generating extreme points of the credal set
+member_evpis = [evpi(DecisionProblem(payoffs, FiniteBelief(state_names, pt))) for pt in extreme_points(credal)]
+gmax_act_now = gmax_score
+best_by_state = [maximum(payoffs.Q[:, j]) for j in 1:length(state_names)]
+gmax_informed = minimum(sum(pt[j] * best_by_state[j] for j in eachindex(pt)) for pt in extreme_points(credal))
+gmax_evpi = gmax_informed - gmax_act_now
+
+# Compare against an optimistic unshifted single-prior belief centered at mv_null.mu
+optimistic_ptm = apply_proxy_transfer(mv_null, 0.0, 0.0; variance_inflation = 1.0)
+opt_prior = FiniteBelief(state_names, extreme_points(transfer_credal_set(optimistic_ptm, [0.0, 0.20, 0.45]; state_labels = state_names))[1])
+res_opt = decide(DecisionProblem(payoffs, opt_prior), MaxExpectedUtility())
+opt_act = first_choice(res_opt)
+opt_score = res_opt.scores[findfirst(==(opt_act), res_opt.actions)]
+
+lp_proxy = to_literature_parameter(
+    ptm, :relict_thermal_gain, &quot;Transferred thermal-acclimation gain&quot;, &quot;lnRR&quot;,
+    [&quot;Nakagawa2012&quot;], &quot;Six-species salmonid synthesis&quot;
+)
+
+md_table(
+    [&quot;Analysis&quot;, &quot;Recommended Action&quot;, &quot;Criterion Value&quot;, &quot;Notes&quot;],
+    [
+        (&quot;Naive unshifted single prior (MEU)&quot;, opt_act, opt_score, &quot;Ignores transfer shift &amp; variance inflation&quot;),
+        (&quot;Proxy-transfer CredalSet (Γ-Maximin)&quot;, gmax_act, gmax_score, &quot;$(length(extreme_points(credal))) credal generators&quot;),
+        (&quot;Γ-Maximin Robust EVPI&quot;, &quot;—&quot;, gmax_evpi, &quot;Generator EVPI range [$(fmt(minimum(member_evpis); digits = 2)), $(fmt(maximum(member_evpis); digits = 2))]&quot;),
+        (&quot;Provenance grade&quot;, lp_proxy.grade, lp_proxy.value, &quot;Envelope [$(fmt(lp_proxy.lower)), $(fmt(lp_proxy.upper))]&quot;),
+    ];
+    digits = 3
+)</code></pre><table><tr><th style="text-align: left">Analysis</th><th style="text-align: right">Recommended Action</th><th style="text-align: right">Criterion Value</th><th style="text-align: right">Notes</th></tr><tr><td style="text-align: left">Naive unshifted single prior (MEU)</td><td style="text-align: right"><code>:assisted_translocation</code></td><td style="text-align: right">77.537</td><td style="text-align: right">Ignores transfer shift &amp; variance inflation</td></tr><tr><td style="text-align: left">Proxy-transfer CredalSet (Γ-Maximin)</td><td style="text-align: right"><code>:riparian_shading</code></td><td style="text-align: right">59.554</td><td style="text-align: right">10 credal generators</td></tr><tr><td style="text-align: left">Γ-Maximin Robust EVPI</td><td style="text-align: right">—</td><td style="text-align: right">7.072</td><td style="text-align: right">Generator EVPI range [2.31, 8.44]</td></tr><tr><td style="text-align: left">Provenance grade</td><td style="text-align: right"><code>:proxy_taxon</code></td><td style="text-align: right">0.311</td><td style="text-align: right">Envelope [-0.385, 1.007]</td></tr></table><pre><code class="language-julia hljs">band_poly = Plots.Shape(
+    vcat(env_vu.lower, reverse(env_vu.upper)),
+    vcat(env_vu.probs, reverse(env_vu.probs))
+)
+p_vu = Plots.plot(
+    band_poly;
+    fillcolor = :steelblue, fillalpha = 0.28, linealpha = 0.0,
+    label = &quot;95% Epistemic (U) band&quot;,
+    xlabel = &quot;Site-level effect θ_new (lnRR)&quot;,
+    ylabel = &quot;Cumulative probability across sites (V)&quot;,
+    title = &quot;(a) 2D Monte Carlo V/U Envelope&quot;,
+    ylims = (0.0, 1.02),
+    legend = :topleft
+)
+Plots.plot!(
+    p_vu, env_vu.median, env_vu.probs;
+    color = :navy, linewidth = 2.4, label = &quot;Median site CDF&quot;
+)
+Plots.vline!(p_vu, [0.0]; color = :gray45, linestyle = :dash, linewidth = 1.2, label = &quot;&quot;)
+
+# Credal lower/upper state probability bounds
+pts = extreme_points(credal)
+p_lo = [minimum(p[j] for p in pts) for j in 1:4]
+p_hi = [maximum(p[j] for p in pts) for j in 1:4]
+p_opt_vec = probabilities(opt_prior)
+
+p_cred = Plots.plot(;
+    xticks = (1:4, String.(state_names)),
+    ylabel = &quot;State probability&quot;,
+    xlabel = &quot;Ecological response regime&quot;,
+    title = &quot;(b) Proxy-Transfer Credal Probability Bounds&quot;,
+    ylims = (0.0, 0.75),
+    legend = :topright
+)
+for j in 1:4
+    Plots.plot!(p_cred, [j, j], [p_lo[j], p_hi[j]]; color = :firebrick, linewidth = 6.0, label = j == 1 ? &quot;Credal interval [P̲, P̄]&quot; : &quot;&quot;)
+end
+Plots.scatter!(p_cred, 1:4, p_opt_vec; color = :steelblue, markersize = 6, markershape = :diamond, label = &quot;Naive unshifted prior&quot;)
+
+png_figure(Plots.plot(p_vu, p_cred; layout = (1, 2), size = (840, 380)))</code></pre><p><img src="../02_multilevel_phylogenetic_and_transfer_bias_files/figure-commonmark/cell-6-output-1.png" alt/></p><p>Under an unshifted single prior, the high-upside <code>assisted_translocation</code> action looks attractive; once cross-taxon downward shift ambiguity and variance inflation are propagated through <code>transfer_credal_set</code>, Γ-maximin shifts decisively toward the robust hedging action shown in the summary table above, and <code>robust_evpi</code> quantifies the exact value of resolving target-species uncertainty before irreversible translocation.</p><h2 id="References"><a class="docs-heading-anchor" href="#References">References</a><a id="References-1"></a><a class="docs-heading-anchor-permalink" href="#References" title="Permalink"></a></h2><ul><li>Nakagawa, Shinichi, and Eduardo S. A. Santos. 2012. “Methodological Issues and Advances in Biological Meta-Analysis.” <em>Evolutionary Ecology</em> 26 (5): 1253–74. <a href="https://doi.org/10.1007/s10682-012-9555-5">https://doi.org/10.1007/s10682-012-9555-5</a>.</li></ul><ul><li>Pouillot, Régis, and Marie Laure Delignette-Muller. 2010. “Evaluating Variability and Uncertainty Separately in Microbial Quantitative Risk Assessment Using Two R Packages.” <em>International Journal of Food Microbiology</em> 142 (3): 330–40. <a href="https://doi.org/10.1016/j.ijfoodmicro.2010.07.011">https://doi.org/10.1016/j.ijfoodmicro.2010.07.011</a>.</li></ul><ul><li>Pustejovsky, James E., and Elizabeth Tipton. 2018. “Small-Sample Methods for Cluster-Robust Variance Estimation and Hypothesis Testing in Fixed Effects Models.” <em>Journal of Business &amp; Economic Statistics</em> 36 (4): 672–83. <a href="https://doi.org/10.1080/07350015.2016.1247004">https://doi.org/10.1080/07350015.2016.1247004</a>.</li></ul></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../01_ecological_meta_analysis_and_prediction_intervals/">« Ecological Meta-Analysis, Heterogeneity Estimators, and Site-Level Prediction Intervals</a><a class="docs-footer-nextpage" href="../03_publication_bias_replication_and_voi/">Publication Bias, Replication Shrinkage, and Site-Calibration Value of Information »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Saturday 5 December 2026 00:05">Saturday 5 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
