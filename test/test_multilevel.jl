@@ -102,6 +102,20 @@
     @test all(>(0.0), cr_mr.se)
     @test all(>(0.0), cr_mr.df)
 
+    # Exact analytical CR2 fixture (ORG-013):
+    # G singleton clusters with equal sampling variance v0 -> equal weights w_g,
+    # hat value H_gg = 1/G, Bell-McCaffrey adjustment A_g = (1 - 1/G)^(-1/2),
+    # so Var_CR2(mu_hat) = (1 / (G*(G-1))) * sum((y_g - ybar)^2) = var(y)/G
+    # and Satterthwaite df = G - 1.
+    y_bal = [0.2, 0.5, 0.9, 1.1, 1.6, 2.0, 2.3, 2.6]
+    v_bal = fill(0.04, length(y_bal))
+    cl_bal = collect(1:length(y_bal))
+    fit_bal = fit_meta_analysis(y_bal, v_bal; method = :FE)
+    cr_bal = robust_variance_cr2(fit_bal, cl_bal)
+    expected_se = sqrt(sum((y_bal .- sum(y_bal) / length(y_bal)) .^ 2) / (length(y_bal) * (length(y_bal) - 1)))
+    @test isapprox(cr_bal.se[1], expected_se; rtol = 1.0e-10)
+    @test isapprox(cr_bal.df[1], length(y_bal) - 1; rtol = 1.0e-10)
+
     # Validation errors
     @test_throws MetaAnalysisValidationError fit_multilevel_meta(y_ph, v_ph, cl_ph; phylo_corr = [1.0 2.0; 2.0 1.0], species = ones(Int, 8))
     @test_throws MetaAnalysisValidationError robust_variance_cr2(uni_cl, ones(Int, 24))
