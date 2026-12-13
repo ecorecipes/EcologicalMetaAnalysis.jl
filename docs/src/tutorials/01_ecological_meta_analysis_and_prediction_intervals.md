@@ -130,12 +130,14 @@ md_table(
 | Willow*Riparian*15 | 0.335 | 0.3347 | 0.0044 | 0.0045 | 19.2785 | yes |
 | Larch*Subalp*16 | 0.0846 | 0.0847 | 0.0097 | 0.0097 | 13.7455 | yes |
 
-Geary’s diagnostic flags `Boreal_Nlim_04` and `Montane_Spruce_12`
-(giving an `87.5%` pass rate across the 16 trials), where the
-small-sample Lajeunesse correction shifts both `yi` and second-order
-variance `vi` most noticeably. Because `EffectSizeTable` implements
-`Tables.jl`, it integrates directly with tabular pipelines and
-`fit_meta_analysis`.
+All 16 of 16 trials pass Geary’s diagnostic at the `≥ 3.0` threshold
+(100% pass rate; 0 flagged). Even so, the two small-sample, high-CV
+trials `Boreal_Nlim_04` (Geary score 4.76) and `Montane_Spruce_12`
+(Geary score 4.8) sit closest to the cutoff—well below the remaining 14
+trials (minimum 12.22)—and show the largest small-sample Lajeunesse
+shifts in both `yi` and second-order variance `vi`. Because
+`EffectSizeTable` implements `Tables.jl`, it integrates directly with
+tabular pipelines and `fit_meta_analysis`.
 
 ## Comparing Seven Heterogeneity Estimators, HKSJ, and Q-Profile Intervals
 
@@ -367,26 +369,97 @@ md_table(
 | DerivationEvent verification          |  `:checked_runtime` |
 | DerivationEvent error*bound (SE*pred) |              0.1321 |
 
-## References
+```@raw html
+<div id="refs" class="references csl-bib-body hanging-indent">
+```
 
-- Curtis, Peter S., and Xianzhong Wang. 1998. “A Meta-Analysis of Elevated CO2 Effects on Woody Plant Mass, Form, and Physiology.” *Oecologia* 113 (3): 299–313. <https://doi.org/10.1007/s004420050381>.
+```@raw html
+<div id="ref-Curtis1998" class="csl-entry">
+```
 
+Curtis, Peter S., and Xianzhong Wang. 1998. “A Meta-Analysis of Elevated
+CO2 Effects on Woody Plant Mass, Form, and Physiology.” *Oecologia* 113
+(3): 299–313. <https://doi.org/10.1007/s004420050381>.
 
-- Hedges, Larry V., Jessica Gurevitch, and Peter S. Curtis. 1999. “The Meta-Analysis of Response Ratios in Experimental Ecology.” *Ecology* 80 (4): 1150–56. [https://doi.org/10.1890/0012-9658(1999)080\[1150:TMAORR\]2.0.CO;2](https://doi.org/10.1890/0012-9658(1999)080[1150:TMAORR]2.0.CO;2).
+```@raw html
+</div>
+```
 
+```@raw html
+<div id="ref-Hedges1999" class="csl-entry">
+```
 
-- Higgins, Julian P. T., Simon G. Thompson, and David J. Spiegelhalter. 2009. “A Re-Evaluation of Random-Effects Meta-Analysis.” *Journal of the Royal Statistical Society: Series A* 172 (1): 137–59. <https://doi.org/10.1111/j.1467-985X.2008.00552.x>.
+Hedges, Larry V., Jessica Gurevitch, and Peter S. Curtis. 1999. “The
+Meta-Analysis of Response Ratios in Experimental Ecology.” *Ecology* 80
+(4): 1150–56.
+[https://doi.org/10.1890/0012-9658(1999)080\[1150:TMAORR\]2.0.CO;2](https://doi.org/10.1890/0012-9658(1999)080[1150:TMAORR]2.0.CO;2).
 
+```@raw html
+</div>
+```
 
-- IntHout, Joanna, John P. A. Ioannidis, Maroeska M. Rovers, and Jelle J. Goeman. 2016. “Plea for Routinely Presenting Prediction Intervals in Meta-Analysis.” *BMJ Open* 6 (7): e010247. <https://doi.org/10.1136/bmjopen-2015-010247>.
+```@raw html
+<div id="ref-Higgins2009" class="csl-entry">
+```
 
+Higgins, Julian P. T., Simon G. Thompson, and David J. Spiegelhalter.
+2009. “A Re-Evaluation of Random-Effects Meta-Analysis.” *Journal of the
+Royal Statistical Society: Series A* 172 (1): 137–59.
+<https://doi.org/10.1111/j.1467-985X.2008.00552.x>.
 
-- Lajeunesse, Marc J. 2015. “Bias and Correction for the Log Response Ratio in Ecological Meta-Analysis.” *Ecology* 96 (8): 2056–63. <https://doi.org/10.1890/14-2402.1>.
+```@raw html
+</div>
+```
 
+```@raw html
+<div id="ref-IntHout2016" class="csl-entry">
+```
 
-- Viechtbauer, Wolfgang. 2007. “Confidence Intervals for the Amount of Heterogeneity in Meta-Analysis.” *Statistics in Medicine* 26 (1): 37–52. <https://doi.org/10.1002/sim.2514>.
+IntHout, Joanna, John P. A. Ioannidis, Maroeska M. Rovers, and Jelle J.
+Goeman. 2016. “Plea for Routinely Presenting Prediction Intervals in
+Meta-Analysis.” *BMJ Open* 6 (7): e010247.
+<https://doi.org/10.1136/bmjopen-2015-010247>.
 
+```@raw html
+</div>
+```
 
-- Viechtbauer, Wolfgang. 2010. “Conducting Meta-Analyses in R with the Metafor Package.” *Journal of Statistical Software* 36 (3): 1–48. <https://doi.org/10.18637/jss.v036.i03>.
+```@raw html
+<div id="ref-Lajeunesse2015" class="csl-entry">
+```
 
+Lajeunesse, Marc J. 2015. “Bias and Correction for the Log Response
+Ratio in Ecological Meta-Analysis.” *Ecology* 96 (8): 2056–63.
+<https://doi.org/10.1890/14-2402.1>.
 
+```@raw html
+</div>
+```
+
+```@raw html
+<div id="ref-Viechtbauer2007" class="csl-entry">
+```
+
+Viechtbauer, Wolfgang. 2007. “Confidence Intervals for the Amount of
+Heterogeneity in Meta-Analysis.” *Statistics in Medicine* 26 (1): 37–52.
+<https://doi.org/10.1002/sim.2514>.
+
+```@raw html
+</div>
+```
+
+```@raw html
+<div id="ref-Viechtbauer2010" class="csl-entry">
+```
+
+Viechtbauer, Wolfgang. 2010. “Conducting Meta-Analyses in R with the
+Metafor Package.” *Journal of Statistical Software* 36 (3): 1–48.
+<https://doi.org/10.18637/jss.v036.i03>.
+
+```@raw html
+</div>
+```
+
+```@raw html
+</div>
+```

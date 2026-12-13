@@ -2,16 +2,19 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.10" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Simon Frost" />
   <title>Ecological Meta-Analysis, Heterogeneity Estimators, and Site-Level Prediction Intervals</title>
   <style>
 
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 
 ul.task-list[class]{list-style: none;}
@@ -165,7 +168,7 @@ average biomass response across
 sites is unambiguously positive, substantial between-study heterogeneity
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mover><mi>τ</mi><mo accent="true">̂</mo></mover><mn>2</mn></msup><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\hat{\tau}^2 &gt; 0</annotation></semantics></math>)
 means that the true effect
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mtext mathvariant="normal">new</mtext></msub><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>μ</mi><mo accent="true">̂</mo></mover><mo>,</mo><msup><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mn>2</mn></msup><mo>+</mo><msup><mover><mi>τ</mi><mo accent="true">̂</mo></mover><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\theta_{\text{new}} \sim \mathcal{N}(\hat{\mu}, \mathrm{SE}^2 + \hat{\tau}^2)</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mtext mathvariant="normal">new</mtext></msub><mo>∼</mo><mi mathvariant="script">𝒩</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>μ</mi><mo accent="true">̂</mo></mover><mo>,</mo><msup><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mn>2</mn></msup><mo>+</mo><msup><mover><mi>τ</mi><mo accent="true">̂</mo></mover><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\theta_{\text{new}} \sim \mathcal{N}(\hat{\mu}, \mathrm{SE}^2 + \hat{\tau}^2)</annotation></semantics></math>
 at a specific focal site can still be near zero or negative. Plugging
 the narrow grand-mean CI into a downstream ecological model or decision
 analysis drastically understates site-level risk.</p>
@@ -407,13 +410,16 @@ high coefficients of variation, testing small-sample bias correction
 </tr>
 </tbody>
 </table>
-<p>Geary’s diagnostic flags <code>Boreal_Nlim_04</code> and
-<code>Montane_Spruce_12</code> (giving an <code>87.5%</code> pass rate
-across the 16 trials), where the small-sample Lajeunesse correction
-shifts both <code>yi</code> and second-order variance <code>vi</code>
-most noticeably. Because <code>EffectSizeTable</code> implements
-<code>Tables.jl</code>, it integrates directly with tabular pipelines
-and <code>fit_meta_analysis</code>.</p>
+<p>All 16 of 16 trials pass Geary’s diagnostic at the <code>≥ 3.0</code>
+threshold (100% pass rate; 0 flagged). Even so, the two small-sample,
+high-CV trials <code>Boreal_Nlim_04</code> (Geary score 4.76) and
+<code>Montane_Spruce_12</code> (Geary score 4.8) sit closest to the
+cutoff—well below the remaining 14 trials (minimum 12.22)—and show the
+largest small-sample Lajeunesse shifts in both <code>yi</code> and
+second-order variance <code>vi</code>. Because
+<code>EffectSizeTable</code> implements <code>Tables.jl</code>, it
+integrates directly with tabular pipelines and
+<code>fit_meta_analysis</code>.</p>
 <h1 id="comparing-seven-heterogeneity-estimators-hksj-and-q-profile-intervals">Comparing
 Seven Heterogeneity Estimators, HKSJ, and Q-Profile Intervals</h1>
 <p>We fit the Lajeunesse-corrected log response ratios across all seven

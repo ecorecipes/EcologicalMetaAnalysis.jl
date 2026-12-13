@@ -60,13 +60,14 @@ temp_z = [
     -0.5, 0.4, 1.3,   -0.2, 0.8, 1.5,  -0.9, 0.0, 1.0,   -0.6, 0.5, 1.4,
 ]
 vi = [
-    0.012, 0.015, 0.018, 0.011, 0.014, 0.016, 0.019, 0.013, 0.015, 0.017, 0.012, 0.014,
-    0.010, 0.013, 0.016, 0.012, 0.015, 0.018, 0.014, 0.011, 0.013, 0.016, 0.012, 0.015,
+    0.005, 0.006, 0.007, 0.005, 0.006, 0.007, 0.008, 0.005, 0.006, 0.007, 0.005, 0.006,
+    0.004, 0.005, 0.007, 0.005, 0.006, 0.007, 0.006, 0.005, 0.006, 0.007, 0.005, 0.006,
 ]
-# Deterministic realistic ecological outcomes combining phylogenetic clade signal, study effect, and temperature slope
+# Deterministic ecological outcomes combining phylogenetic clade signal, study-level
+# shifts, within-study observation heterogeneity, and a positive temperature slope
 yi = [
-    0.34, 0.41, 0.46,  0.30, 0.38, 0.44,  0.04, 0.13, 0.21,  0.09, 0.16, 0.27,
-    0.49, 0.57, 0.68,  0.54, 0.62, 0.71,  0.29, 0.18, 0.60,  0.36, 0.22, 0.66,
+    0.37, 0.61, 0.54,  0.27, 0.19, 0.38, -0.11, 0.12, 0.07,  0.24, 0.18, 0.44,
+    0.31, 0.54, 0.63,  0.73, 0.66, 0.79,  0.28, 0.04, 0.58,  0.38, 0.38, 0.70,
 ]
 
 # 1. Meta-regression ignoring clustering & phylogeny (baseline)
@@ -98,7 +99,7 @@ md_table(
 )
 ```
 
-Notice how `fit_multilevel_meta` partitions total variance across study clusters, within-study observations, phylogenetic ancestry, and typical sampling noise [@Nakagawa2012], while `robust_variance_cr2` computes small-sample Satterthwaite degrees of freedom (`df_Satt` reported in the table above) across the 8 study clusters rather than relying on asymptotic $z$-tests.
+Notice how `fit_multilevel_meta` partitions total variance across study clusters (`I²_between` = `{julia} fmt(100.0 * mv_null.I2_between; digits = 1)`% null, `{julia} fmt(100.0 * mv_mod.I2_between; digits = 1)`% moderated), within-study observations (`I²_within` = `{julia} fmt(100.0 * mv_null.I2_within; digits = 1)`% null, `{julia} fmt(100.0 * mv_mod.I2_within; digits = 1)`% moderated), phylogenetic ancestry (`I²_phylo` = `{julia} fmt(100.0 * mv_null.I2_phylo; digits = 1)`% null, `{julia} fmt(100.0 * mv_mod.I2_phylo; digits = 1)`% moderated), and typical sampling noise [@Nakagawa2012], while `robust_variance_cr2` computes small-sample Satterthwaite degrees of freedom (`df_Satt` reported in the table above) across the 8 study clusters rather than relying on asymptotic $z$-tests.
 
 ```{julia}
 md_table(

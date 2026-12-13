@@ -130,12 +130,14 @@ md_table(
 | Willow*Riparian*15 | 0.335 | 0.3347 | 0.0044 | 0.0045 | 19.2785 | yes |
 | Larch*Subalp*16 | 0.0846 | 0.0847 | 0.0097 | 0.0097 | 13.7455 | yes |
 
-Geary’s diagnostic flags `Boreal_Nlim_04` and `Montane_Spruce_12`
-(giving an `87.5%` pass rate across the 16 trials), where the
-small-sample Lajeunesse correction shifts both `yi` and second-order
-variance `vi` most noticeably. Because `EffectSizeTable` implements
-`Tables.jl`, it integrates directly with tabular pipelines and
-`fit_meta_analysis`.
+All 16 of 16 trials pass Geary’s diagnostic at the `≥ 3.0` threshold
+(100% pass rate; 0 flagged). Even so, the two small-sample, high-CV
+trials `Boreal_Nlim_04` (Geary score 4.76) and `Montane_Spruce_12`
+(Geary score 4.8) sit closest to the cutoff—well below the remaining 14
+trials (minimum 12.22)—and show the largest small-sample Lajeunesse
+shifts in both `yi` and second-order variance `vi`. Because
+`EffectSizeTable` implements `Tables.jl`, it integrates directly with
+tabular pipelines and `fit_meta_analysis`.
 
 ## Comparing Seven Heterogeneity Estimators, HKSJ, and Q-Profile Intervals
 

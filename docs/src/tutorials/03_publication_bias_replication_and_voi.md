@@ -341,23 +341,85 @@ png_figure(Plots.plot(p_ppv, p_voi; layout = (1, 2), size = (840, 380)))
 
 ![](03_publication_bias_replication_and_voi_files/figure-commonmark/cell-6-output-1.png)
 
-## References
+```@raw html
+<div id="refs" class="references csl-bib-body hanging-indent">
+```
 
-- Button, Katherine S., John P. A. Ioannidis, Claire Mokrysz, et al. 2013. “Power Failure: Why Small Sample Size Undermines the Reliability of Neuroscience.” *Nature Reviews Neuroscience* 14 (5): 365–76. <https://doi.org/10.1038/nrn3475>.
+```@raw html
+<div id="ref-Button2013" class="csl-entry">
+```
 
+Button, Katherine S., John P. A. Ioannidis, Claire Mokrysz, et al. 2013.
+“Power Failure: Why Small Sample Size Undermines the Reliability of
+Neuroscience.” *Nature Reviews Neuroscience* 14 (5): 365–76.
+<https://doi.org/10.1038/nrn3475>.
 
-- Duval, Sue, and Richard Tweedie. 2000. “Trim and Fill: A Simple Funnel-Plot-Based Method of Testing and Adjusting for Publication Bias in Meta-Analysis.” *Biometrics* 56 (2): 455–63. <https://doi.org/10.1111/j.0006-341X.2000.00455.x>.
+```@raw html
+</div>
+```
 
+```@raw html
+<div id="ref-Duval2000" class="csl-entry">
+```
 
-- Egger, Matthias, George Davey Smith, Martin Schneider, and Christoph Minder. 1997. “Bias in Meta-Analysis Detected by a Simple, Graphical Test.” *BMJ* 315 (7109): 629–34. <https://doi.org/10.1136/bmj.315.7109.629>.
+Duval, Sue, and Richard Tweedie. 2000. “Trim and Fill: A Simple
+Funnel-Plot-Based Method of Testing and Adjusting for Publication Bias
+in Meta-Analysis.” *Biometrics* 56 (2): 455–63.
+<https://doi.org/10.1111/j.0006-341X.2000.00455.x>.
 
+```@raw html
+</div>
+```
 
-- Ioannidis, John P. A. 2005. “Why Most Published Research Findings Are False.” *PLoS Medicine* 2 (8): e124. <https://doi.org/10.1371/journal.pmed.0020124>.
+```@raw html
+<div id="ref-Egger1997" class="csl-entry">
+```
 
+Egger, Matthias, George Davey Smith, Martin Schneider, and Christoph
+Minder. 1997. “Bias in Meta-Analysis Detected by a Simple, Graphical
+Test.” *BMJ* 315 (7109): 629–34.
+<https://doi.org/10.1136/bmj.315.7109.629>.
 
-- Stanley, T. D., and Hristos Doucouliagos. 2014. “Meta-Regression Approximations to Reduce Publication Selection Bias.” *Research Synthesis Methods* 5 (1): 60–78. <https://doi.org/10.1002/jrsm.1095>.
+```@raw html
+</div>
+```
 
+```@raw html
+<div id="ref-Ioannidis2005" class="csl-entry">
+```
 
-- Vevea, Jack L., and Larry V. Hedges. 1995. “A General Linear Model for Estimating Effect Size in the Presence of Publication Bias.” *Psychometrika* 60 (3): 419–35. <https://doi.org/10.1007/BF02294384>.
+Ioannidis, John P. A. 2005. “Why Most Published Research Findings Are
+False.” *PLoS Medicine* 2 (8): e124.
+<https://doi.org/10.1371/journal.pmed.0020124>.
 
+```@raw html
+</div>
+```
 
+```@raw html
+<div id="ref-Stanley2014" class="csl-entry">
+```
+
+Stanley, T. D., and Hristos Doucouliagos. 2014. “Meta-Regression
+Approximations to Reduce Publication Selection Bias.” *Research
+Synthesis Methods* 5 (1): 60–78. <https://doi.org/10.1002/jrsm.1095>.
+
+```@raw html
+</div>
+```
+
+```@raw html
+<div id="ref-Vevea1995" class="csl-entry">
+```
+
+Vevea, Jack L., and Larry V. Hedges. 1995. “A General Linear Model for
+Estimating Effect Size in the Presence of Publication Bias.”
+*Psychometrika* 60 (3): 419–35. <https://doi.org/10.1007/BF02294384>.
+
+```@raw html
+</div>
+```
+
+```@raw html
+</div>
+```

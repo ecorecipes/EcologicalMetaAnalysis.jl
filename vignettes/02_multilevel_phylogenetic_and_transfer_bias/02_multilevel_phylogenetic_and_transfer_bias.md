@@ -93,13 +93,14 @@ temp_z = [
     -0.5, 0.4, 1.3,   -0.2, 0.8, 1.5,  -0.9, 0.0, 1.0,   -0.6, 0.5, 1.4,
 ]
 vi = [
-    0.012, 0.015, 0.018, 0.011, 0.014, 0.016, 0.019, 0.013, 0.015, 0.017, 0.012, 0.014,
-    0.010, 0.013, 0.016, 0.012, 0.015, 0.018, 0.014, 0.011, 0.013, 0.016, 0.012, 0.015,
+    0.005, 0.006, 0.007, 0.005, 0.006, 0.007, 0.008, 0.005, 0.006, 0.007, 0.005, 0.006,
+    0.004, 0.005, 0.007, 0.005, 0.006, 0.007, 0.006, 0.005, 0.006, 0.007, 0.005, 0.006,
 ]
-# Deterministic realistic ecological outcomes combining phylogenetic clade signal, study effect, and temperature slope
+# Deterministic ecological outcomes combining phylogenetic clade signal, study-level
+# shifts, within-study observation heterogeneity, and a positive temperature slope
 yi = [
-    0.34, 0.41, 0.46,  0.30, 0.38, 0.44,  0.04, 0.13, 0.21,  0.09, 0.16, 0.27,
-    0.49, 0.57, 0.68,  0.54, 0.62, 0.71,  0.29, 0.18, 0.60,  0.36, 0.22, 0.66,
+    0.37, 0.61, 0.54,  0.27, 0.19, 0.38, -0.11, 0.12, 0.07,  0.24, 0.18, 0.44,
+    0.31, 0.54, 0.63,  0.73, 0.66, 0.79,  0.28, 0.04, 0.58,  0.38, 0.38, 0.70,
 ]
 
 # 1. Meta-regression ignoring clustering & phylogeny (baseline)
@@ -133,16 +134,18 @@ md_table(
 
 | Model / Estimator | Intercept μ̂ | SE(μ̂) | Slope β₁ | SE(β₁) | df_Satt(β₁) | p(β₁) |
 |:---|---:|---:|---:|---:|---:|---:|
-| Univariate MR (HKSJ) | 0.374 | 0.0298 | 0.1577 | 0.0367 | 22.0 | 0.0003 |
-| Phylogenetic rma.mv (model SE) | 0.3883 | 0.1176 | 0.0929 | 0.0363 | Inf | 0.0104 |
-| Phylogenetic rma.mv (CR2) | 0.3883 | 0.2669 | 0.0929 | 0.0142 | 6.8325 | 0.0004 |
+| Univariate MR (HKSJ) | 0.3796 | 0.0386 | 0.1789 | 0.0465 | 22.0 | 0.0009 |
+| Phylogenetic rma.mv (model SE) | 0.3952 | 0.1253 | 0.0957 | 0.0295 | Inf | 0.0012 |
+| Phylogenetic rma.mv (CR2) | 0.3952 | 0.2731 | 0.0957 | 0.0216 | 6.2295 | 0.004 |
 
 Notice how `fit_multilevel_meta` partitions total variance across study
-clusters, within-study observations, phylogenetic ancestry, and typical
-sampling noise (Nakagawa and Santos 2012), while `robust_variance_cr2`
-computes small-sample Satterthwaite degrees of freedom (`df_Satt`
-reported in the table above) across the 8 study clusters rather than
-relying on asymptotic $z$-tests.
+clusters (`I²_between` = 14% null, 21.9% moderated), within-study
+observations (`I²_within` = 8.7% null, 4.5% moderated), phylogenetic
+ancestry (`I²_phylo` = 68.6% null, 61% moderated), and typical sampling
+noise (Nakagawa and Santos 2012), while `robust_variance_cr2` computes
+small-sample Satterthwaite degrees of freedom (`df_Satt` reported in the
+table above) across the 8 study clusters rather than relying on
+asymptotic $z$-tests.
 
 ``` julia
 md_table(
@@ -164,15 +167,15 @@ md_table(
 
 | Component | Null Phylogenetic Model | Moderated Phylogenetic Model |
 |:---|---:|---:|
-| σ²_between (study) | 0.0 | 0.0 |
-| σ²_within (observation) | 0.0 | 0.0 |
-| σ²_phylo (phylogeny) | 0.0356 | 0.0261 |
-| Typical sampling v_m | 0.0138 | 0.0138 |
-| I²_total (%) | 72.0045 | 65.3363 |
-| I²_between (%) | 0.0 | 0.0 |
-| I²_within (%) | 0.0 | 0.0 |
-| I²_phylo (%) | 72.0045 | 65.3363 |
-| Phylogenetic heritability H² | 1.0 | 1.0 |
+| σ²_between (study) | 0.0093 | 0.01 |
+| σ²_within (observation) | 0.0058 | 0.002 |
+| σ²_phylo (phylogeny) | 0.0457 | 0.0278 |
+| Typical sampling v_m | 0.0058 | 0.0058 |
+| I²_total (%) | 91.3332 | 87.3408 |
+| I²_between (%) | 13.9555 | 21.8894 |
+| I²_within (%) | 8.7467 | 4.4757 |
+| I²_phylo (%) | 68.6309 | 60.9757 |
+| Phylogenetic heritability H² | 0.7514 | 0.6981 |
 
 ``` julia
 labels_part = ["Between\nstudy", "Within\nstudy", "Phylo-\ngenetic", "Sampling\nerror"]
@@ -311,10 +314,10 @@ md_table(
 
 | Analysis | Recommended Action | Criterion Value | Notes |
 |:---|---:|---:|---:|
-| Naive unshifted single prior (MEU) | `:assisted_translocation` | 77.537 | Ignores transfer shift & variance inflation |
-| Proxy-transfer CredalSet (Γ-Maximin) | `:riparian_shading` | 59.554 | 10 credal generators |
-| Γ-Maximin Robust EVPI | — | 7.072 | Generator EVPI range \[2.31, 8.44\] |
-| Provenance grade | `:proxy_taxon` | 0.311 | Envelope \[-0.385, 1.007\] |
+| Naive unshifted single prior (MEU) | `:assisted_translocation` | 75.732 | Ignores transfer shift & variance inflation |
+| Proxy-transfer CredalSet (Γ-Maximin) | `:riparian_shading` | 59.669 | 10 credal generators |
+| Γ-Maximin Robust EVPI | — | 8.09 | Generator EVPI range \[3.38, 9.11\] |
+| Provenance grade | `:proxy_taxon` | 0.321 | Envelope \[-0.519, 1.161\] |
 
 ``` julia
 band_poly = Plots.Shape(
